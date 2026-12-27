@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>My Sunroom</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <div class="brand-title">My Sunroom</div>
+        <div class="dew-badge" aria-live="polite">
+          <span class="dew-dot"></span>
+          <span id="dew-count">40</span> Dew
+        </div>
+      </div>
+      <div class="hud-right">
+        <button id="decor-toggle" class="btn btn-secondary" type="button">Decor Mode</button>
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- Room Viewport -->
+    <main class="room-frame" id="room-frame">
+      <img id="room-bg" class="room-bg" src="assets/sprites/bg_sunroom.jpg" alt="Room background" />
+      <div id="decor-layer" class="decor-layer"></div>
+      <div id="planter-grid" class="planter-grid"></div>
+    </main>
+
+    <!-- Bottom Drawer -->
+    <section class="drawer">
+      <div class="drawer-top">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="plants" type="button">Plants</button>
+          <button class="tab-btn" data-tab="pots" type="button">Pots</button>
+          <button class="tab-btn" data-tab="decor" type="button">Decor</button>
+          <button class="tab-btn" data-tab="rooms" type="button">Rooms</button>
+        </div>
+        <div id="status-hint" class="status-hint">Select a plant, then tap a pot slot</div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+
+      <footer class="drawer-footer">
+        <span class="save-note">Auto-saved locally · Offline growth active</span>
+        <button id="reset-btn" class="btn btn-danger" type="button">Reset Room</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Reset Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card">
+      <h2 id="reset-title">Reset Sunroom?</h2>
+      <p>This clears your plants, chosen pots, placed decor, and Dew balance.</p>
+      <div class="modal-actions">
+        <button id="cancel-reset" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirm-reset" class="btn btn-danger" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

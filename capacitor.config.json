@@ -1,0 +1,6 @@
+{
+  "appId": "com.antidotelabs.mysunroom",
+  "appName": "My Sunroom",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
