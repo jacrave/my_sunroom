@@ -7,6 +7,13 @@ import { renderDecor } from './room.js';
 let state = loadState();
 let activeTab = 'plants';
 let decorMode = false;
+let adPlaying = false;
+
+const DEW_PACKS = [
+  { id: 'pack_small', name: 'Dew Drop Pouch', amount: 100, price: '$0.99' },
+  { id: 'pack_med', name: 'Rainwater Bucket', amount: 350, price: '$2.99' },
+  { id: 'pack_lg', name: 'Greenhouse Tank', amount: 900, price: '$5.99' }
+];
 
 const dewEl = document.getElementById('dew-count');
 const roomBg = document.getElementById('room-bg');
@@ -26,6 +33,27 @@ function applyTheme() {
 
 function setHint(text) {
   statusHint.textContent = text;
+}
+
+function watchAdForDew() {
+  if (adPlaying) return;
+  adPlaying = true;
+  let secondsLeft = 5;
+  setHint(`Watching ad... ${secondsLeft}s remaining`);
+
+  const timer = setInterval(() => {
+    secondsLeft -= 1;
+    if (secondsLeft > 0) {
+      setHint(`Watching ad... ${secondsLeft}s remaining`);
+    } else {
+      clearInterval(timer);
+      adPlaying = false;
+      state.dew += 25;
+      saveState(state);
+      setHint('Ad complete! Earned +25 Free Dew');
+      renderAll();
+    }
+  }, 1000);
 }
 
 function renderCatalog() {
@@ -143,6 +171,37 @@ function renderCatalog() {
         state.activeRoom = r.id;
         saveState(state);
         setHint(`Switched to ${r.name}`);
+        renderAll();
+      };
+      catalogGrid.appendChild(card);
+    });
+  } else if (activeTab === 'shop') {
+    // Free Dew rewarded ad card
+    const adCard = document.createElement('button');
+    adCard.type = 'button';
+    adCard.className = 'catalog-card';
+    adCard.innerHTML = `
+      <div style="font-size:28px;margin:6px 0;">📺</div>
+      <div class="card-name">Watch Ad</div>
+      <div class="card-meta">+25 Free Dew</div>
+    `;
+    adCard.onclick = () => watchAdForDew();
+    catalogGrid.appendChild(adCard);
+
+    // Dew purchase packs (simulated for web testing)
+    DEW_PACKS.forEach(pack => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'catalog-card';
+      card.innerHTML = `
+        <div style="font-size:28px;margin:6px 0;">💧</div>
+        <div class="card-name">${pack.name}</div>
+        <div class="card-meta">+${pack.amount} Dew · ${pack.price}</div>
+      `;
+      card.onclick = () => {
+        state.dew += pack.amount;
+        saveState(state);
+        setHint(`Test purchase: +${pack.amount} Dew added!`);
         renderAll();
       };
       catalogGrid.appendChild(card);
